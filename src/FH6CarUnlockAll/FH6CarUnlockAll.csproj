@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <DebugType>embedded</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <SatelliteResourceLanguages>fr</SatelliteResourceLanguages>
+
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>FH6CarUnlockAll</AssemblyName>
+    <RootNamespace>FH6CarUnlockAll</RootNamespace>
+    <Title>FH6 Car Unlock All</Title>
+    <Product>FH6 Car Unlock All</Product>
+    <Description>Queues all missing FH6 cars while skipping vehicles already owned or already queued.</Description>
+    <Authors>FH6 Car Unlock All contributors</Authors>
+    <Company>Community project</Company>
+    <Copyright>GPL-3.0</Copyright>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+</Project>

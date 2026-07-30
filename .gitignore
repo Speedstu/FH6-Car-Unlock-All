@@ -1,0 +1,16 @@
+.vs/
+.idea/
+bin/
+obj/
+dist/
+.tools/
+.cache/
+.temp/
+TestResults/
+*.user
+*.suo
+*.log
+*.pfx
+*.snk
+.env
+.env.*

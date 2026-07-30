@@ -1,0 +1,62 @@
+name: Build
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        shell: pwsh
+        run: |
+          dotnet restore .\src\FH6CarUnlockAll\FH6CarUnlockAll.csproj `
+            --runtime win-x64 `
+            --configfile .\NuGet.Config `
+            --source https://api.nuget.org/v3/index.json `
+            --force-evaluate
+
+      - name: Publish
+        shell: pwsh
+        run: |
+          dotnet publish .\src\FH6CarUnlockAll\FH6CarUnlockAll.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            --no-restore `
+            -p:ContinuousIntegrationBuild=true `
+            -o .\dist\win-x64
+
+      - name: Create checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash .\dist\win-x64\FH6CarUnlockAll.exe -Algorithm SHA256).Hash
+          "$hash  FH6CarUnlockAll.exe" | Set-Content .\dist\win-x64\SHA256SUMS.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FH6CarUnlockAll-win-x64
+          path: dist/win-x64/
+          if-no-files-found: error
+          retention-days: 14

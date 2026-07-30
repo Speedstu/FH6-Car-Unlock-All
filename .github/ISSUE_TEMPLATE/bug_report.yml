@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible FH6 compatibility or application problem
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not upload save files, tokens, account identifiers, memory dumps, or unredacted personal paths.
+  - type: input
+    id: game-build
+    attributes:
+      label: FH6 build
+      placeholder: "Example: 382.893"
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Steam
+        - Microsoft Store / Xbox
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Explain what happened without including private data.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Redacted application log
+      render: text
